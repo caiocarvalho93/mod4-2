@@ -1,58 +1,76 @@
 const itemInfo = document.getElementById("itemInfo");
-const addButton= document.getElementById("addButton");
+const addButton = document.getElementById("addButton");
 const removeButton = document.getElementById("removeButton");
-const shoppingList=document.getElementById("shoppingList");
+const shoppingListElement = document.getElementById("shoppingList");
 
+let shoppingList = [];
 
-let list =[];
-
+// Add an item to the shopping list
 function addItem(item) {
-    if(!item) {
-        alert("eneter item here" );
-        return;
-    }
-    if (list.includes(item)) {
-        alert("item already in this b!")
+    item = item.trim(); 
+    if (!item) {
+        alert("enter item here");
         return;
     }
 
-    list.push(item);
+    // Check for duplicates (case-insensitive)
+    const exists = shoppingList.some(existingItem => existingItem.toLowerCase() === item.toLowerCase());
+    if (exists) {
+        alert("item already in this b!");
+        return;
+    }
+
+    shoppingList.push(item);
 
     const li = document.createElement("li");
     li.textContent = item;
-    shoppingList.appendChild(li);
+    shoppingListElement.appendChild(li);
 
-    itemInfo.value=""; 
+    itemInfo.value = ""; 
 }
 
 function removeItem() {
-    if (list.length === 0) {
+    if (shoppingList.length === 0) {
         alert("add something to cart before trying to erase it dummy");
         return;
     }
 
-    list.pop();
-    shoppingList.removeChild(shoppingList.lastChild);
+    shoppingList.pop();
+    shoppingListElement.removeChild(shoppingListElement.lastChild);
+}
 
+//missi function
+function filterItems(searchWord) {
+    searchWord = searchWord.trim().toLowerCase();
+    return shoppingList.filter(item => item.toLowerCase().includes(searchWord));
 }
 
 addButton.addEventListener("click", () => addItem(itemInfo.value.trim()));
 removeButton.addEventListener("click", removeItem);
 
-//dont forget to use .trip to remove spaces
+const searchInput = document.getElementById("searchInput");
+const searchButton = document.getElementById("searchButton");
 
+searchButton.addEventListener("click", () => {
 
+    //so here after button is clicked ill run this again
+    const results = filterItems(searchInput.value);
+    shoppingListElement.innerHTML = "";
+    //ul in back while list in front deleted when i type correct filter/click/erase..in my new filter box that was missing. 
+    results.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        shoppingListElement.appendChild(li);
+    });
+});
 
+// dont forget to use .trim to remove spaces
+// then run remove if clicked 
 
-
-
-
-
-//group notes
+// group notes
 // if (!shoppingList.includes(item.toLowerCase())) {
 //     shoppingList.push(item.toLowerCase())
 //     displayList();
 // } else {
 //     alert("Item already exists in list.")
 // }
-
